@@ -12,6 +12,32 @@ tenant isolation, idempotent hire and export rules are enforced in code, not jus
 
 ---
 
+## How to use the demo
+
+**Guide with screenshots:** [web page](https://vaibhavgit9210.github.io/sachin-protoyype/guide/) · [PDF (8 pages)](docs/guide/TALHEX-prototype-guide.pdf).
+It is also linked from the top of the prototype's **Prototype** menu.
+
+1. Open the [live demo](https://vaibhavgit9210.github.io/sachin-protoyype/). You land on the public TALHEX website.
+2. Click the **Prototype** button at the bottom-left of any page.
+3. Under **Sign in as**, click a person. You are signed in as them straight away, with no password.
+4. Click around. Each person only sees what their role allows, so the same record looks different to a client, a recruiter and a candidate.
+   To see one hiring journey end to end, follow the [walkthrough](#five-minute-walkthrough) below (the guide has the same steps with screenshots).
+
+The rest of the **Prototype** menu:
+
+| Control | What it does |
+|---|---|
+| **Release preview** | Shows what users get in each release, from Release 1 (Foundation & recruiting) to Release 4 (Advanced automation, which adds Tali). Starts on Release 4, which shows everything. |
+| **Show prototype annotations** | Notes that explain rules, open questions and improvements. Turn them off for a clean client demo. |
+| **Simulate Google Drive outage** | Makes Classic Drive deliveries fail, to show retry and manual delivery. |
+| **Time travel** | Moves the date forward 1 day, 3 days or a week, so shortlist deadlines go from on track to at risk to missed. |
+| **Reset sample data** | Discards every change and re-creates the sample data. |
+
+Signed-in users also have **Ask Tali** (the AI assistant) and **Chat with a human** at the bottom of the left menu.
+Changes are kept in each visitor's own browser for the day, so nobody sees anyone else's clicks.
+
+---
+
 ## Run it
 
 | Option | How | Notes |
@@ -22,7 +48,9 @@ tenant isolation, idempotent hire and export rules are enforced in code, not jus
 | **Rebuild** | `npm run build` (server bundle) · `npm run build:demo` (single file) | esbuild + Preact. Fonts and the logo are bundled locally; no CDN. |
 
 **Updating the live demo:** run `npm run build:demo`, then commit `dist/talhex-prototype.html` as `index.html` on the `gh-pages` branch
-(keep the empty `.nojekyll` file). GitHub Pages serves that branch.
+(keep the empty `.nojekyll` file). GitHub Pages serves that branch. The guide lives in `docs/guide/` and is published as `guide/` on
+`gh-pages`. If you edit `docs/guide/index.html`, open it in Chrome and use **Print → Save as PDF** (A4, background graphics on) to
+regenerate `TALHEX-prototype-guide.pdf`; the page has print styles for this.
 
 **Signing in:** use the **Prototype** button (bottom-left) to switch persona instantly, or sign in at `/login` with any account below. The password for every account is `Demo@1234`.
 

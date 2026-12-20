@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>How to use the TALHEX prototype</title>
+  <link rel="icon" href="assets/talhex-logo-192.png">
+  <style>
+    @font-face { font-family: 'Inter'; src: url(assets/inter-latin-wght-normal.woff2) format('woff2'); font-weight: 100 900; font-display: swap; }
+    @font-face { font-family: 'Playfair Display'; src: url(assets/playfair-display-latin-700-normal.woff2) format('woff2'); font-weight: 700; font-display: swap; }
+
+    :root {
+      --aubergine: #350B2E; --aubergine-700: #5a1d52; --plum-100: #f0e4ee; --plum-50: #f8f1f6;
+      --slate: #52658C; --slate-100: #e3e8f1; --slate-50: #f1f4f9;
+      --gold: #C6A65D; --gold-100: #f3ead3; --gold-50: #faf6ec;
+      --ivory: #F8F7F5; --charcoal: #29252D; --text-2: #4d4752; --muted: #6a636f; --border: #e7e3e5;
+      --display: 'Playfair Display', Georgia, serif;
+      --ui: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body { margin: 0; background: var(--ivory); color: var(--charcoal); font: 16px/1.6 var(--ui); }
+    a { color: var(--aubergine-700); text-underline-offset: 3px; }
+    .wrap { max-width: 1000px; margin: 0 auto; padding: 0 24px; }
+    .print-only { display: none; }
+
+    /* hero */
+    .hero { background: radial-gradient(1200px 400px at 85% -10%, #5a1d52 0%, transparent 60%), var(--aubergine); color: #f6eef4; padding: 40px 0 44px; }
+    .brand { display: flex; align-items: center; gap: 12px; font-size: 14px; font-weight: 600; letter-spacing: .02em; }
+    .brand small { display: block; font-weight: 500; color: #d9c3d4; letter-spacing: .08em; text-transform: uppercase; font-size: 11.5px; }
+    .logo-tile { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 14px; background: #fff; box-shadow: 0 6px 18px rgba(0,0,0,.25); }
+    .logo-tile img { width: 42px; height: 42px; }
+    .hero h1 { font: 700 clamp(34px, 5.4vw, 56px)/1.08 var(--display); margin: 34px 0 14px; color: #fff; letter-spacing: -.01em; }
+    .hero h1 em { font-style: normal; color: var(--gold); }
+    .lead { max-width: 680px; font-size: 18px; color: #eadbe6; margin: 0; }
+    .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 999px; font-weight: 650; font-size: 15px; text-decoration: none; }
+    .btn-gold { background: var(--gold); color: var(--aubergine); }
+    .btn-gold:hover { background: #d4b773; }
+    .btn-ghost { border: 1px solid rgba(255,255,255,.35); color: #fff; }
+    .btn-ghost:hover { background: rgba(255,255,255,.08); }
+    .facts { list-style: none; padding: 0; margin: 30px 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    .facts li { background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.14); border-radius: 14px; padding: 12px 14px; font-size: 13.5px; line-height: 1.45; color: #eadbe6; }
+    .facts strong { display: block; color: #fff; font-size: 14px; margin-bottom: 2px; }
+    .facts code { font: 600 13px/1 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--gold); }
+
+    /* contents */
+    .toc { position: sticky; top: 0; z-index: 5; background: rgba(248,247,245,.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); }
+    .toc .wrap { display: flex; gap: 6px; overflow-x: auto; padding-top: 10px; padding-bottom: 10px; }
+    .toc a { flex: none; padding: 6px 12px; border-radius: 999px; font-size: 14px; font-weight: 550; color: var(--text-2); text-decoration: none; }
+    .toc a:hover { background: var(--plum-50); color: var(--aubergine); }
+
+    /* sections */
+    section { padding: 56px 0 8px; }
+    .kicker { display: flex; align-items: center; gap: 10px; font-size: 12.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--slate); }
+    .kicker b { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--gold-100); color: var(--aubergine); font-size: 13px; letter-spacing: 0; }
+    h2 { font: 700 clamp(26px, 3.4vw, 34px)/1.15 var(--display); color: var(--aubergine); margin: 10px 0 12px; }
+    h3 { font-size: 19px; line-height: 1.3; margin: 0; color: var(--charcoal); }
+    .intro { color: var(--text-2); max-width: 720px; margin: 0 0 22px; font-size: 17px; }
+    p { margin: 0 0 12px; }
+    .ui { font-weight: 650; color: var(--aubergine); white-space: nowrap; }
+
+    /* start */
+    .split { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 36px; align-items: start; }
+    .split .shot img { border-radius: 16px; }
+    ol.steps { list-style: none; counter-reset: s; padding: 0; margin: 0; }
+    ol.steps > li { counter-increment: s; position: relative; padding: 0 0 18px 46px; }
+    ol.steps > li::before { content: counter(s); position: absolute; left: 0; top: -2px; width: 30px; height: 30px; border-radius: 50%; background: var(--aubergine); color: #fff; display: grid; place-items: center; font-weight: 700; font-size: 14px; }
+    ol.steps > li strong { display: block; font-size: 17px; margin-bottom: 2px; }
+    .tip { background: var(--gold-50); border: 1px solid var(--gold-100); border-left: 4px solid var(--gold); border-radius: 12px; padding: 12px 16px; font-size: 15px; color: var(--text-2); margin: 8px 0 0; }
+
+    /* screenshots */
+    .shot { margin: 18px 0 0; }
+    .shot .frame { position: relative; border-radius: 14px; overflow: hidden; border: 1px solid var(--border); background: #fff; box-shadow: 0 1px 2px rgba(41,37,45,.06), 0 14px 34px -18px rgba(53,11,46,.35); }
+    .shot img { display: block; width: 100%; height: auto; }
+    .shot figcaption { font-size: 13.5px; color: var(--muted); margin-top: 8px; }
+    .ring { position: absolute; border: 3px solid var(--gold); border-radius: 999px; box-shadow: 0 0 0 6px rgba(198,166,93,.28); }
+    .ring-label { position: absolute; background: var(--aubergine); color: #fff; font-size: 13px; font-weight: 650; padding: 5px 10px; border-radius: 8px; white-space: nowrap; }
+
+    /* people */
+    .people { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .group { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 18px 18px 8px; }
+    .group h3 { font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--slate); margin-bottom: 10px; }
+    .person { display: grid; grid-template-columns: 34px 1fr; gap: 10px; padding: 10px 0; border-top: 1px solid #f1eef0; }
+    .person:first-of-type { border-top: 0; }
+    .av { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; font-size: 12px; font-weight: 700; background: var(--plum-100); color: var(--aubergine); }
+    .av.slate { background: var(--slate-100); color: var(--slate); }
+    .av.gold { background: var(--gold-100); color: #6b5216; }
+    .person b { display: block; font-size: 15px; line-height: 1.3; }
+    .person span { display: block; font-size: 13.5px; color: var(--text-2); line-height: 1.4; }
+    .person code { font: 12px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--muted); }
+
+    /* demo steps */
+    .demo { display: grid; gap: 22px; }
+    .step { background: #fff; border: 1px solid var(--border); border-radius: 20px; padding: 24px 24px 22px; }
+    .step-head { display: flex; gap: 16px; align-items: flex-start; margin-bottom: 12px; }
+    .num { flex: none; font: 700 34px/1 var(--display); color: var(--gold); width: 34px; }
+    .who { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: var(--text-2); margin-bottom: 6px; }
+    .who .av { width: 24px; height: 24px; font-size: 10px; }
+    .step p { color: var(--text-2); }
+    .step .shot { margin-top: 14px; }
+
+    /* controls */
+    .controls { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+    .controls li { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px; }
+    .controls b { display: block; color: var(--aubergine); font-size: 15.5px; }
+    .controls span { font-size: 14.5px; color: var(--text-2); }
+
+    /* good to know */
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .card { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 18px 20px; }
+    .card h3 { font-size: 16px; margin-bottom: 6px; color: var(--aubergine); }
+    .card p { font-size: 15px; color: var(--text-2); margin: 0; }
+
+    footer { margin-top: 64px; border-top: 1px solid var(--border); padding: 26px 0 40px; color: var(--muted); font-size: 14px; }
+    footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+    @media (max-width: 860px) {
+      .facts { grid-template-columns: 1fr 1fr; }
+      .people { grid-template-columns: 1fr; }
+      .split { grid-template-columns: 1fr; }
+      .split .shot { max-width: 340px; }
+      .grid2 { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 520px) {
+      .wrap { padding: 0 16px; }
+      .facts { grid-template-columns: 1fr; }
+      .step { padding: 18px 16px; }
+      .ring-label { display: none; }
+    }
+
+    /* PDF / print */
+    @page { size: A4; margin: 12mm 12mm 14mm; }
+    @media print {
+      html, body { background: #fff; font-size: 10pt; }
+      * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .web-only { display: none !important; }
+      .print-only { display: block; }
+      .wrap { max-width: none; padding: 0; }
+      .hero { border-radius: 14px; padding: 20px 24px 22px; }
+      .hero h1 { font-size: 30pt; margin: 16px 0 10px; }
+      .lead { font-size: 11.5pt; }
+      .print-url { margin: 12px 0 0; font-size: 11.5pt; color: #fff; }
+      .print-url b { color: var(--gold); }
+      .facts { grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 14px; }
+      .facts li { font-size: 8.5pt; padding: 8px 10px; }
+      .facts strong { font-size: 9pt; }
+      section { padding: 18px 0 0; }
+      h2 { font-size: 20pt; margin: 6px 0 8px; break-after: avoid; }
+      .intro { font-size: 10.5pt; margin-bottom: 12px; }
+      #demo { break-before: page; }
+      #people, #controls, #help, #good-to-know { break-inside: avoid; }
+      .kicker, .intro { break-after: avoid; }
+      ol.steps > li { padding-bottom: 10px; }
+      ol.steps > li strong { font-size: 11pt; }
+      .tip { font-size: 9.5pt; padding: 8px 12px; }
+      .split { grid-template-columns: minmax(0, 1fr) 52mm; gap: 8mm; }
+      .shot { margin-top: 10px; break-inside: avoid; }
+      .shot .frame { box-shadow: none; width: min(100%, calc(70mm * var(--ar, 1.6))); margin: 0 auto; }
+      .split .shot .frame { width: 100%; }
+      .shot-site { display: none; } /* the panel screenshot already shows where the button is */
+      .shot figcaption { text-align: center; font-size: 8.5pt; }
+      .split .shot figcaption { text-align: left; }
+      .people { grid-template-columns: repeat(3, 1fr); gap: 3mm; }
+      .group { padding: 10px 10px 4px; break-inside: avoid; }
+      .person { padding: 6px 0; }
+      .person span { font-size: 8.5pt; }
+      .person b { font-size: 9.5pt; }
+      .person code { font-size: 7pt; }
+      .demo { gap: 4mm; }
+      .step { break-inside: avoid; padding: 12px 16px 14px; border-radius: 14px; }
+      .step-head { margin-bottom: 6px; }
+      .step p { font-size: 9.5pt; margin-bottom: 0; }
+      .num { font-size: 26pt; }
+      h3 { font-size: 13pt; }
+      .controls { gap: 6px; }
+      .controls li { padding: 9px 12px; break-inside: avoid; }
+      .controls span { font-size: 9.5pt; }
+      .card { padding: 12px 14px; break-inside: avoid; }
+      .card p { font-size: 9.5pt; }
+      .grid2 { grid-template-columns: 1fr 1fr; gap: 8px; }
+      a { color: inherit; text-decoration: none; }
+      footer { margin-top: 14px; padding: 8px 0 0; font-size: 8.5pt; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="brand">
+      <span class="logo-tile"><img src="assets/talhex-logo-192.png" alt="TALHEX logo"></span>
+      <span>TALHEX – People &amp; HR Solutions<small>Prototype guide</small></span>
+    </div>
+    <h1>How to use the TALHEX <em>prototype</em></h1>
+    <p class="lead">A clickable demo of the TALHEX website, the client portal, the candidate and employee portals, and TALHEX’s own HR workspace. It runs in your browser with made-up sample data, so you can click anything without breaking anything.</p>
+    <div class="cta web-only">
+      <a class="btn btn-gold" href="https://vaibhavgit9210.github.io/sachin-protoyype/">Open the prototype →</a>
+      <a class="btn btn-ghost" href="TALHEX-prototype-guide.pdf" download>Download this guide (PDF)</a>
+    </div>
+    <p class="print-only print-url">Open it at <b>vaibhavgit9210.github.io/sachin-protoyype</b></p>
+    <ul class="facts">
+      <li><strong>Nothing is real</strong>No emails, Drive uploads or payments are ever sent.</li>
+      <li><strong>Your own copy</strong>Your clicks are saved in your browser for the day. Others don’t see them.</li>
+      <li><strong>Desktop or phone</strong>Works in Chrome, Edge, Safari and Firefox.</li>
+      <li><strong>One password</strong>Every demo account uses <code>Demo@1234</code></li>
+    </ul>
+  </div>
+</header>
+
+<nav class="toc web-only" aria-label="Contents">
+  <div class="wrap">
+    <a href="#start">Start here</a>
+    <a href="#people">Who’s who</a>
+    <a href="#demo">Guided demo</a>
+    <a href="#controls">Prototype controls</a>
+    <a href="#help">Getting help</a>
+    <a href="#good-to-know">Good to know</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <section id="start">
+    <div class="kicker"><b>1</b>Start here</div>
+    <h2>Pick who you are, then click around</h2>
+    <p class="intro">The prototype has a different screen for each kind of user. Instead of signing in and out, you switch between people from one menu.</p>
+    <div class="split">
+      <div>
+        <ol class="steps">
+          <li><strong>Open the prototype</strong>You land on the public TALHEX website.</li>
+          <li><strong>Click the <span class="ui">Prototype</span> button</strong>It sits at the bottom-left of every page and opens the prototype controls.</li>
+          <li><strong>Choose a person under <span class="ui">Sign in as</span></strong>You’re signed in as them straight away, with no password. Switch whenever you like.</li>
+          <li><strong>Click around</strong>Each person only sees what their role allows, so the same record can look different for a client, a recruiter and a candidate.</li>
+        </ol>
+        <p class="tip">The link at the top of the prototype controls, <b>How to use this prototype</b>, opens this guide.</p>
+      </div>
+      <figure class="shot">
+        <div class="frame" style="--ar:0.557"><img src="img/prototype-panel.jpg" width="891" height="1600" alt="The prototype controls panel, with the guide link at the top and the list of people to sign in as"></div>
+        <figcaption>The prototype controls: the guide link, then everyone you can sign in as.</figcaption>
+      </figure>
+    </div>
+    <figure class="shot shot-site">
+      <div class="frame" style="--ar:1.600">
+        <img src="img/website.jpg" width="1600" height="1000" alt="The TALHEX website home page with the Prototype button at the bottom-left">
+        <span class="ring" style="left:0.6%;top:92.2%;width:10.2%;height:6.8%"></span>
+        <span class="ring-label" style="left:12%;top:93%">Prototype button</span>
+      </div>
+      <figcaption>The public website. The Prototype button (bottom-left) is on every page, signed in or not.</figcaption>
+    </figure>
+  </section>
+
+  <section id="people">
+    <div class="kicker"><b>2</b>Who’s who</div>
+    <h2>The people in the demo</h2>
+    <p class="intro">All of them are fictional. Pick them from <span class="ui">Sign in as</span>, or use the email on the normal <span class="ui">Sign in</span> page with the password <code>Demo@1234</code>.</p>
+    <div class="people">
+      <div class="group">
+        <h3>Client companies</h3>
+        <div class="person"><span class="av">PM</span><div><b>Priya Menon</b><span>Admin at Acme (Complete HR plan). Pipeline, candidate profiles, hiring, exports, settings.</span><code>priya.menon@acme.example</code></div></div>
+        <div class="person"><span class="av">VD</span><div><b>Vikram Desai</b><span>Hiring manager at Acme. Sees only the Senior Product Manager role.</span><code>vikram.desai@acme.example</code></div></div>
+        <div class="person"><span class="av">FK</span><div><b>Farah Khan</b><span>Finance at Acme. Billing and payroll only, no recruitment.</span><code>farah.khan@acme.example</code></div></div>
+        <div class="person"><span class="av">SI</span><div><b>Dr. Suresh Iyer</b><span>Admin at Meridian Healthcare. Gets candidates as organised Google Drive folders (“Classic” delivery).</span><code>suresh.iyer@meridian.example</code></div></div>
+        <div class="person"><span class="av">NG</span><div><b>Neeraj Gupta</b><span>New client at Brightline. The quote is pending, so the service isn’t active yet.</span><code>neeraj.gupta@brightline.example</code></div></div>
+      </div>
+      <div class="group">
+        <h3>TALHEX team</h3>
+        <div class="person"><span class="av slate">AS</span><div><b>Ananya Sharma</b><span>HR manager. Work queue, confirming client briefs, clients, exports, support, audit log.</span><code>ananya.sharma@talhex.example</code></div></div>
+        <div class="person"><span class="av slate">RV</span><div><b>Rahul Verma</b><span>Recruiter for Acme. Screening, assessments, shortlist approval.</span><code>rahul.verma@talhex.example</code></div></div>
+        <div class="person"><span class="av slate">SP</span><div><b>Sneha Pillai</b><span>Recruiter for Meridian. Can’t see anything about Acme.</span><code>sneha.pillai@talhex.example</code></div></div>
+        <div class="person"><span class="av slate">KR</span><div><b>Kavya Rao</b><span>Super admin. Workflow rules, users, access records, emergency access.</span><code>kavya.rao@talhex.example</code></div></div>
+      </div>
+      <div class="group">
+        <h3>Candidates and employees</h3>
+        <div class="person"><span class="av gold">NI</span><div><b>Neha Iyer</b><span>Not shortlisted yet, so the company is hidden from her.</span><code>neha.iyer@mail.example</code></div></div>
+        <div class="person"><span class="av gold">RD</span><div><b>Rohan Desai</b><span>Shortlisted. Decides whether to share his name and CV.</span><code>rohan.desai@mail.example</code></div></div>
+        <div class="person"><span class="av gold">SK</span><div><b>Sameer Kulkarni</b><span>Asked for an interview. Picks a time.</span><code>sameer.kulkarni@mail.example</code></div></div>
+        <div class="person"><span class="av gold">KM</span><div><b>Karan Malhotra</b><span>Accepted an offer. Waiting for the hire to be confirmed.</span><code>karan.malhotra@mail.example</code></div></div>
+        <div class="person"><span class="av gold">TJ</span><div><b>Tanvi Joshi</b><span>Not selected after shortlist. Her access to that role is removed.</span><code>tanvi.joshi@mail.example</code></div></div>
+        <div class="person"><span class="av gold">PS</span><div><b>Pooja Shah</b><span>Asked by a recruiter to agree to what can be shared.</span><code>pooja.shah@mail.example</code></div></div>
+        <div class="person"><span class="av gold">DR</span><div><b>Divya Reddy</b><span>Hired at Acme. Shows the employee portal: onboarding, leave, documents, requests.</span><code>divya.reddy@mail.example</code></div></div>
+      </div>
+    </div>
+    <p class="tip">The list in the prototype has a few more candidates (Arjun, Meera, Aditya, Lakshmi, Ishita), each at a different stage.</p>
+  </section>
+
+  <section id="demo">
+    <div class="kicker"><b>3</b>Guided demo · about 10 minutes</div>
+    <h2>Follow one hiring journey end to end</h2>
+    <p class="intro">Do these in order: each step changes what the next person sees. Switch person with the <span class="ui">Prototype</span> button each time.</p>
+    <div class="demo">
+
+      <article class="step">
+        <div class="step-head"><span class="num">1</span><div>
+          <span class="who"><span class="av gold">NI</span>Neha Iyer · candidate</span>
+          <h3>The company stays hidden until shortlist</h3>
+        </div></div>
+        <p>On <span class="ui">My applications</span>, Neha sees a general role summary marked <b>Company revealed after shortlist</b>. Ask Tali (at the bottom of the left menu) “Which company is this?”: it won’t say either.</p>
+        <figure class="shot"><div class="frame" style="--ar:1.843"><img src="img/neha-applications.jpg" width="1600" height="868" alt="Neha's application card with the company locked until shortlist" loading="lazy"></div></figure>
+      </article>
+
+      <article class="step">
+        <div class="step-head"><span class="num">2</span><div>
+          <span class="who"><span class="av slate">RV</span>Rahul Verma · TALHEX recruiter</span>
+          <h3>A shortlist needs every check to pass</h3>
+        </div></div>
+        <p>From the work queue, open <b>Ishita Banerjee (TX-1004)</b>. The <b>Shortlist gate</b> on the right lists each check: consent, screening, CV scan, assessment, recommendation, approved profile. Once they all pass, click <span class="ui">Approve shortlist</span>. Her profile goes to Acme, anonymous at first, and the approval is logged.</p>
+        <figure class="shot"><div class="frame" style="--ar:1.290"><img src="img/rahul-shortlist-gate.jpg" width="1600" height="1240" alt="Ishita Banerjee's application with the shortlist gate checklist" loading="lazy"></div></figure>
+      </article>
+
+      <article class="step">
+        <div class="step-head"><span class="num">3</span><div>
+          <span class="who"><span class="av">PM</span>Priya Menon · client admin at Acme</span>
+          <h3>The client sees the pipeline, not the candidate pool</h3>
+        </div></div>
+        <p>The <span class="ui">Overview</span> shows hiring from requirement to hire. Early stages are counts only: candidate details reach the client only once TALHEX approves the shortlist.</p>
+        <figure class="shot"><div class="frame" style="--ar:1.843"><img src="img/priya-overview.jpg" width="1600" height="868" alt="Acme's company overview with the recruitment pipeline" loading="lazy"></div></figure>
+      </article>
+
+      <article class="step">
+        <div class="step-head"><span class="num">4</span><div>
+          <span class="who"><span class="av">PM</span>Priya Menon · client admin at Acme</span>
+          <h3>Shortlisted candidates start out anonymous</h3>
+        </div></div>
+        <p>Go to <span class="ui">Recruitment</span> → <b>Growth Marketing Manager</b> → <b>Candidate TX-1009</b>. Priya sees experience and assessments, but not the name, contact details or CV until the candidate agrees. Anything the candidate didn’t agree to share says why it’s hidden.</p>
+        <figure class="shot"><div class="frame" style="--ar:2.065"><img src="img/priya-blind-dossier.jpg" width="1600" height="775" alt="Candidate TX-1009 shown as a blind profile with identity not yet released" loading="lazy"></div></figure>
+      </article>
+
+      <article class="step">
+        <div class="step-head"><span class="num">5</span><div>
+          <span class="who"><span class="av gold">RD</span>Rohan Desai · candidate</span>
+          <h3>The candidate decides when to reveal himself</h3>
+        </div></div>
+        <p>Rohan now sees the company and exactly what it will get. He opens the application and clicks <span class="ui">Proceed with Acme Technologies</span>. Switch back to Priya: his name and CV are now on TX-1009.</p>
+        <figure class="shot"><div class="frame" style="--ar:1.395"><img src="img/rohan-confirm-interest.jpg" width="1600" height="1147" alt="Rohan's shortlisted application with the choice to proceed or decline" loading="lazy"></div></figure>
+      </article>
+
+      <article class="step">
+        <div class="step-head"><span class="num">6</span><div>
+          <span class="who"><span class="av gold">SK</span>Sameer Kulkarni · candidate</span>
+          <h3>Interview times are picked by the candidate</h3>
+        </div></div>
+        <p>Acme proposed three times. Sameer picks one and clicks <span class="ui">Confirm this slot</span>. Priya and the recruiter are notified.</p>
+        <figure class="shot"><div class="frame" style="--ar:1.843"><img src="img/sameer-interview-slots.jpg" width="1600" height="868" alt="Sameer choosing one of three interview slots" loading="lazy"></div></figure>
+      </article>
+
+      <article class="step">
+        <div class="step-head"><span class="num">7</span><div>
+          <span class="who"><span class="av">PM</span>Priya Menon · client admin at Acme</span>
+          <h3>Confirming a hire creates the employee</h3>
+        </div></div>
+        <p>Open <b>Karan Malhotra (TX-1003)</b>, who accepted his offer, and click <span class="ui">Confirm hire</span>. It creates exactly one employee record and gives Karan access to the employee portal.</p>
+        <figure class="shot"><div class="frame" style="--ar:3.441"><img src="img/priya-confirm-hire.jpg" width="1600" height="465" alt="Karan Malhotra's profile with the Confirm hire button" loading="lazy"></div></figure>
+      </article>
+
+      <article class="step">
+        <div class="step-head"><span class="num">8</span><div>
+          <span class="who"><span class="av">SI</span>Dr. Suresh Iyer · client admin at Meridian</span>
+          <h3>“Classic” clients get organised Drive folders</h3>
+        </div></div>
+        <p>Go to <span class="ui">Documents</span> → <span class="ui">Organised files</span> and click <span class="ui">Prepare organised files</span>. TALHEX builds the Drive folders, with a manifest that lists and checksums every file. To see what happens when Google Drive is down, turn on <b>Simulate Google Drive outage</b> in the prototype controls first: the delivery fails and can be retried, or marked as delivered by hand (as Ananya).</p>
+        <figure class="shot"><div class="frame" style="--ar:1.475"><img src="img/suresh-organised-files.jpg" width="1600" height="1085" alt="Meridian's organised file deliveries with the Prepare organised files button" loading="lazy"></div></figure>
+      </article>
+
+      <article class="step">
+        <div class="step-head"><span class="num">9</span><div>
+          <span class="who"><span class="av slate">KR</span>Kavya Rao · super admin</span>
+          <h3>Even the super admin can’t browse client data</h3>
+        </div></div>
+        <p>Under <span class="ui">Super admin</span> → <span class="ui">Break-glass</span>, Kavya can open read-only access to one client for 5 to 60 minutes. She must give a reason, it goes in the audit log, and HR is notified.</p>
+        <figure class="shot"><div class="frame" style="--ar:1.475"><img src="img/kavya-break-glass.jpg" width="1600" height="1085" alt="The break-glass screen for temporary, audited access to one client" loading="lazy"></div></figure>
+      </article>
+
+    </div>
+  </section>
+
+  <section id="controls">
+    <div class="kicker"><b>4</b>Prototype controls</div>
+    <h2>Everything in the Prototype menu</h2>
+    <p class="intro">Below the list of people, the same menu lets you change how the prototype behaves.</p>
+    <div class="split">
+      <ul class="controls">
+        <li><b>Release preview</b><span>See what users get in each planned release, from Release 1 (Foundation &amp; recruiting) to Release 4 (Advanced automation, which adds Tali). It starts on Release 4, which shows everything.</span></li>
+        <li><b>Show prototype annotations</b><span>Purple notes that explain the rules, open questions and improvements. Turn them off for a clean client demo.</span></li>
+        <li><b>Simulate Google Drive outage</b><span>Makes Drive deliveries fail, so you can show the retry and manual-delivery path.</span></li>
+        <li><b>Time travel</b><span>Move the date forward by 1 day, 3 days or a week and watch shortlist deadlines go from on track to at risk to missed. Weekends and holidays are skipped.</span></li>
+        <li><b>Reset sample data</b><span>Undo everything you’ve done and start fresh. It asks you to confirm first.</span></li>
+      </ul>
+      <figure class="shot">
+        <div class="frame" style="--ar:0.557"><img src="img/prototype-controls.jpg" width="891" height="1600" alt="The lower part of the prototype controls: release preview, options, time travel and reset" loading="lazy"></div>
+      </figure>
+    </div>
+  </section>
+
+  <section id="help">
+    <div class="kicker"><b>5</b>Getting help</div>
+    <h2>Ask Tali, or chat with a human</h2>
+    <p class="intro">Signed-in users have <span class="ui">Ask Tali</span> and <span class="ui">Chat with a human</span> at the bottom of the left menu (on smaller screens, use the help button at the bottom-right).</p>
+    <div class="grid2">
+      <div class="card"><h3>Ask Tali (AI)</h3><p>Answers questions about the screens, deadlines and approved documents. It won’t rank candidates or advise on hiring, pay or employment decisions: people make those.</p></div>
+      <div class="card"><h3>Chat with a human</h3><p>For anything sensitive. Before anything is sent, you see exactly what will be shared with TALHEX (the page you’re on and the conversation so far), and you can opt out.</p></div>
+    </div>
+    <figure class="shot"><div class="frame" style="--ar:1.600"><img src="img/ask-tali.jpg" width="1600" height="1000" alt="The Ask Tali panel open next to a candidate profile" loading="lazy"></div></figure>
+  </section>
+
+  <section id="good-to-know">
+    <div class="kicker"><b>6</b>Good to know</div>
+    <h2>Before you share it</h2>
+    <div class="grid2">
+      <div class="card"><h3>Everyone gets their own copy</h3><p>Your changes stay in your own browser for the day, then the sample data starts fresh. Nobody else sees what you clicked.</p></div>
+      <div class="card"><h3>Start over any time</h3><p>Use <b>Reset sample data</b> at the bottom of the prototype controls.</p></div>
+      <div class="card"><h3>Some areas are previews</h3><p>Menu items marked <b>R3</b> (Payroll, Performance, Benefits) belong to Release 3 and show what’s planned.</p></div>
+      <div class="card"><h3>Placeholders</h3><p>Photos, prices and some wording are placeholders until TALHEX approves them. Prices show “on consultation”.</p></div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>TALHEX – People &amp; HR Solutions · clickable prototype guide</span>
+    <span>All people, companies and data are fictional · December 2026</span>
+  </div>
+</footer>
+
+</body>
+</html>

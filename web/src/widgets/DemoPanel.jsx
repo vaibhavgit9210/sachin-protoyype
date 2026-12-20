@@ -1,7 +1,7 @@
 // Prototype controls: switch persona, preview a release phase, toggle annotations, simulate a Drive
 // outage, move the clock forward (to watch SLAs change) and reset the sample data.
 import { useState } from 'preact/hooks';
-import { CalendarClock, ChevronRight, CloudOff, FlaskConical, MessageSquareText, RotateCcw, X } from 'lucide-preact';
+import { BookOpen, CalendarClock, ChevronRight, CloudOff, ExternalLink, FlaskConical, MessageSquareText, RotateCcw, X } from 'lucide-preact';
 import { formatDate } from '../../../core/format.js';
 import { RELEASES } from '../../../core/features.js';
 import { loginAs } from '../lib/session.js';
@@ -10,6 +10,8 @@ import { navigate } from '../lib/router.jsx';
 import { Avatar, Button, cx, IconButton, Select, Toggle } from '../ui/index.jsx';
 
 const GROUP_ORDER = ['Acme Technologies', 'Meridian Healthcare', 'Brightline Logistics', 'TALHEX team', 'Talent & employees', 'More candidates'];
+// Absolute so the link also works from the single file opened locally and from server mode.
+const GUIDE_URL = 'https://vaibhavgit9210.github.io/sachin-protoyype/guide/';
 
 export function DemoPanel() {
   const me = useStore((s) => s.me);
@@ -47,6 +49,13 @@ function DemoBody({ me, onClose }) {
       <IconButton label="Close prototype controls" icon={X} onClick={onClose} />
     </div>
     <div class="demo-scroll">
+      <section class="demo-section">
+        <a class="demo-guide" href={GUIDE_URL} target="_blank" rel="noopener">
+          <BookOpen size={18} aria-hidden="true" />
+          <span><strong>How to use this prototype</strong><small>Step-by-step guide, also as a PDF</small></span>
+          <ExternalLink size={14} aria-hidden="true" />
+        </a>
+      </section>
       <section class="demo-section">
         <h3>Sign in as</h3>
         <p class="small muted">Every view is permission-checked by the service layer, so each persona sees only what its role allows.</p>
