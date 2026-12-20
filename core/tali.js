@@ -5,6 +5,8 @@
 //    permission-checked service methods as the signed-in user (`call`), never the database;
 //  * clearly labelled as AI, with a visible route to a human HR professional.
 
+import { firstName } from './format.js';
+
 export const TALI_DISCLAIMER = 'Tali is an AI assistant, not a human HR professional. Decisions are always made by people.';
 
 const DECISION = [
@@ -38,7 +40,7 @@ export function taliRespond({ ctx, message, call, release = 4 }) {
     return say('This sounds like a sensitive or confidential matter. It should be handled by a TALHEX HR professional, not an AI assistant, so I won’t go further here. You can talk to a human now — you’ll see exactly what is shared before anything is sent.', { kind: 'sensitive', suggestEscalation: true, priority: 'high', category: 'grievance' });
   }
   if (/^(hi|hello|hey|namaste|good (morning|afternoon|evening))\b/.test(m)) {
-    return say(`Hello${ctx?.name ? `, ${ctx.name.split(' ')[0]}` : ''}. I’m Tali, TALHEX’s AI assistant. I can help you find your way around, answer common questions and look up approved documents. For decisions or anything sensitive, I’ll connect you with a human HR professional.`);
+    return say(`Hello${ctx?.name ? `, ${firstName(ctx.name)}` : ''}. I’m Tali, TALHEX’s AI assistant. I can help you find your way around, answer common questions and look up approved documents. For decisions or anything sensitive, I’ll connect you with a human HR professional.`);
   }
   if (has(m, 'human', 'real person', 'someone from talhex', 'talk to hr', 'agent', 'call me')) {
     return say('Of course. A TALHEX HR professional can take this over. Choose “Chat with a human” — you’ll confirm what context is shared first.', { kind: 'handoff', suggestEscalation: true });

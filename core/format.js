@@ -45,5 +45,7 @@ export function initials(name = '') {
   const parts = String(name).replace(/^(Dr|Mr|Ms|Mrs)\.?\s+/i, '').trim().split(/\s+/);
   return ((parts[0]?.[0] || '') + (parts.length > 1 ? parts[parts.length - 1][0] : '')).toUpperCase();
 }
+/** First name for greetings, skipping a leading title ("Dr. Suresh Iyer" → "Suresh"). */
+export function firstName(name = '') { return String(name).replace(/^(Dr|Mr|Ms|Mrs)\.?\s+/i, '').split(' ')[0]; }
 
 export function plural(n, one, many = `${one}s`) { return `${n} ${n === 1 ? one : many}`; }

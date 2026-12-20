@@ -2,6 +2,7 @@
 // questions only, and escalation shows the user exactly what will be shared before anything is sent.
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { ArrowRight, Bot, CheckCircle2, FileText, MessageCircle, Send, ShieldCheck, Sparkles, UserRound, X } from 'lucide-preact';
+import { firstName } from '../../../core/format.js';
 import { TICKET_CATEGORIES } from '../../../core/workflow.js';
 import { navigate, useUrl } from '../lib/router.jsx';
 import { act, api, closeSupport, openDocument, openSupport, useStore } from '../lib/store.js';
@@ -64,7 +65,7 @@ function TaliChat({ me, portal, messages, setMessages, onEscalate }) {
       setMessages((m) => [...m, { from: 'tali', text: e.message || 'Sorry — something went wrong.', data: { suggestEscalation: true } }]);
     } finally { setBusy(false); }
   };
-  const first = me.user.name.split(' ')[0];
+  const first = firstName(me.user.name);
   return <div class="support-body">
     <div class="tali-list" ref={listRef} aria-live="polite">
       <div class="tali-msg from-tali">

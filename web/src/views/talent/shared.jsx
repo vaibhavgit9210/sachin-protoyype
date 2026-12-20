@@ -8,7 +8,7 @@ import { Link, navigate } from '../../lib/router.jsx';
 import { act, toast, useApi } from '../../lib/store.js';
 import { Avatar, Button, cx, EmptyState, ErrorState, Field, Input, Loading, Modal, PageHeader, Pill, Select, Textarea } from '../../ui/index.jsx';
 
-export const firstName = (name = '') => String(name).replace(/^(Dr|Mr|Ms|Mrs)\.?\s+/i, '').split(' ')[0];
+export { firstName } from '../../../../core/format.js';
 
 /** Save a `{ filename, mime, base64 }` payload (e.g. talent.exportData) as a browser download. */
 export function saveFile(file) {

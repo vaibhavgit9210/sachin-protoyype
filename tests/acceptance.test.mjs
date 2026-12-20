@@ -245,6 +245,12 @@ test('Tali never makes hiring/employment decisions and escalates sensitive topic
   rejects(() => w.call('priya', 'tickets.get', { id: t.id }), 'NOT_FOUND');
 });
 
+test('Tali greets people by first name, skipping a title such as "Dr."', () => {
+  const w = world();
+  assert.match(w.call('suresh', 'tali.ask', { message: 'Hello' }).reply, /^Hello, Suresh\./);
+  assert.match(w.call('priya', 'tali.ask', { message: 'hi' }).reply, /^Hello, Priya\./);
+});
+
 test('audit log is hash-chained and detects tampering', () => {
   const w = world();
   assert.equal(verifyAudit(w.db).ok, true);
