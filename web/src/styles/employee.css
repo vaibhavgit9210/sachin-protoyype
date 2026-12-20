@@ -1,0 +1,94 @@
+/* Employee portal. Classes prefixed em-. */
+
+/* Layout guard: split columns may shrink below their content width on small screens */
+.em-split > * { min-width: 0; }
+
+/* Home dashboard grid */
+.em-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: start; }
+@media (max-width: 1100px) { .em-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 720px) { .em-grid { grid-template-columns: 1fr; } }
+
+.em-next { display: grid; gap: 6px; font-size: 13.5px; }
+.em-next li { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.em-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--aubergine); flex: none; transform: translateY(-1px); }
+.em-pending { display: grid; gap: 8px; font-size: 13.5px; }
+.em-pending li { padding-left: 12px; border-left: 2px solid var(--plum-100); }
+.em-ann { display: grid; gap: 14px; }
+.em-ann li { padding-bottom: 12px; border-bottom: 1px solid #f0edee; display: grid; gap: 3px; }
+.em-ann li:last-child { border-bottom: 0; padding-bottom: 0; }
+.em-policies { display: grid; gap: 10px; }
+.em-policies li { display: flex; align-items: center; gap: 10px; }
+.em-policies .grow { min-width: 0; }
+.em-policies .pill { margin-right: 2px; }
+
+/* Leave balances */
+.em-balances { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 14px; }
+.em-balances.is-compact { grid-template-columns: 1fr; gap: 10px; }
+.em-balance { display: grid; gap: 6px; }
+.em-balances:not(.is-compact) .em-balance { padding: 12px 14px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: #fff; }
+.em-balance-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.em-balance-label { font-size: 13.5px; font-weight: 600; }
+.em-balance-num { font-size: 13px; white-space: nowrap; }
+.em-balance-num strong { font-size: 17px; font-weight: 700; color: var(--charcoal); }
+.em-balances.is-compact .em-balance-num strong { font-size: 15px; }
+
+/* Leave form preview */
+.em-leave-preview { display: grid; gap: 4px; padding: 10px 14px; border-radius: var(--radius-sm); background: var(--slate-50); border: 1px solid var(--slate-100); font-size: 14px; }
+.em-leave-split { align-items: start; }
+@media (max-width: 1100px) { .em-leave-split > :last-child { order: -1; } } /* single column: the apply form comes before the history */
+
+/* Onboarding tasks */
+.em-ob-summary { display: grid; gap: 8px; }
+.em-tasks { display: flex; flex-direction: column; }
+.em-task { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid #f0edee; flex-wrap: wrap; }
+.em-task:first-child { border-top: 0; padding-top: 0; }
+.em-task:last-child { padding-bottom: 0; }
+.em-task .grow { min-width: 200px; flex: 1; }
+.em-task-icon { color: var(--border-strong); display: grid; place-items: center; flex: none; }
+.em-task.is-done .em-task-icon { color: var(--success); }
+.em-task-title { font-weight: 600; font-size: 14.5px; }
+.em-task.is-done .em-task-title { color: var(--text-2); }
+.em-task-actions { margin-left: auto; }
+
+/* Documents */
+.em-docs { align-items: start; }
+.em-restricted { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--aubergine); background: var(--plum-50); border: 1px solid var(--plum-100); border-radius: var(--radius-sm); padding: 8px 12px; }
+.em-restricted svg { flex: none; }
+
+/* Attendance calendar */
+.em-cal { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+.em-cal-head { font-size: 12px; font-weight: 650; color: var(--muted); text-align: center; text-transform: uppercase; letter-spacing: .04em; padding-bottom: 2px; }
+.em-cal-cell { min-height: 68px; border-radius: 10px; border: 1px solid var(--border); background: #fff; padding: 6px 8px; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.em-cal-cell.is-blank { border: 0; background: transparent; }
+.em-cal-cell.is-weekend { background: #f6f5f5; color: var(--muted); }
+.em-cal-cell.is-holiday { background: var(--slate-50); border-color: var(--slate-100); }
+.em-cal-cell.is-leave.is-approved { background: var(--success-50); border-color: var(--success-100); }
+.em-cal-cell.is-leave.is-pending { background: var(--warning-50); border-color: var(--warning-100); border-style: dashed; }
+.em-cal-cell.is-today { box-shadow: inset 0 0 0 2px var(--aubergine); }
+.em-cal-num { font-size: 13px; font-weight: 650; }
+.em-cal-tag { font-size: 11px; font-weight: 600; line-height: 1.2; color: var(--text-2); overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.em-cal-cell.is-holiday .em-cal-tag { color: var(--slate-700); }
+.em-cal-cell.is-approved .em-cal-tag { color: var(--success); }
+.em-cal-cell.is-pending .em-cal-tag { color: var(--warning); }
+.em-cal-legend { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 12.5px; color: var(--text-2); }
+.em-cal-legend li { display: inline-flex; align-items: center; gap: 6px; }
+.em-sw { width: 14px; height: 14px; border-radius: 4px; border: 1px solid var(--border); background: #fff; display: inline-block; }
+.em-sw.is-weekend { background: #f6f5f5; }
+.em-sw.is-holiday { background: var(--slate-50); border-color: var(--slate-100); }
+.em-sw.is-approved { background: var(--success-50); border-color: var(--success-100); }
+.em-sw.is-pending { background: var(--warning-50); border-color: var(--warning-100); border-style: dashed; }
+@media (max-width: 720px) {
+  /* Leave requests table becomes one block per request on phones. */
+  .em-stack-table .table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .em-stack-table .table, .em-stack-table .table tbody, .em-stack-table .table tr, .em-stack-table .table td { display: block; width: auto; }
+  .em-stack-table .table tr { padding: 10px 0; border-bottom: 1px solid var(--border); }
+  .em-stack-table .table tr:last-child { border-bottom: 0; }
+  .em-stack-table .table td { border: 0; padding: 3px 16px; text-align: left; }
+  .em-cal { gap: 3px; }
+  .em-cal-cell { min-height: 44px; padding: 4px; border-radius: 6px; }
+  .em-cal-tag { display: none; }
+  .em-cal-cell.is-holiday .em-cal-num::after, .em-cal-cell.is-leave .em-cal-num::after { content: ''; display: block; width: 5px; height: 5px; border-radius: 50%; margin-top: 3px; background: currentColor; }
+  .em-cal-cell.is-holiday { color: var(--slate-700); }
+  .em-cal-cell.is-approved { color: var(--success); }
+  .em-cal-cell.is-pending { color: var(--warning); }
+}

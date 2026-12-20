@@ -1,0 +1,6 @@
+/* Area stylesheets (each area owns its own file). */
+@import './public.css';
+@import './company.css';
+@import './talent.css';
+@import './employee.css';
+@import './hr.css';
